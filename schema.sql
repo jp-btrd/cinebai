@@ -96,14 +96,15 @@ CREATE TABLE booking_seats (
 INSERT INTO users (username, email, password_hash, category, role) VALUES
 ('admin', 'admin@cinebai.local', '$2y$10$U56VBLetDscoT3h8M60b8Ol8GA6Gw3jVW4WaQojQ6IaOiVJOjmQsK', 'regular', 'admin');
 
--- Yung 6 na movies galing sa dating get_movies()
+-- Mga totoong movies (galing sa admin panel). Poster ay filename sa images/ folder
 INSERT INTO movies (title, genre, runtime, description, price, poster, status) VALUES
-('ANG HULING MWAH',        'Adventure,Fantasy', '2h 04m', 'till we kiss forever',                    250, 'img1.jpg', 'now_showing'),
-('ANG PANDAY',             'Sci-Fi,Action',     '1h 52m', 'sword attackers',                         280, 'img2.jpg', 'now_showing'),
-('PANO MO NASABE?',        'Romance,Drama',     '1h 48m', 'how do you know?, im not you!',           220, 'img3.jpg', 'now_showing'),
-('STOP, LOOK, AND LISTEN!','Family,Animation',  '1h 36m', 'i cant speak tagalog, pure english only', 200, 'img4.jpg', 'now_showing'),
-('AKO ANG PUMATAY',        'Mystery,Thriller',  '2h 10m', 'me, myself, and I',                       260, 'img5.jpg', 'now_showing'),
-('THE LAST WATER BENDER',  'Comedy,Feel-good',  '1h 42m', 'water gun master',                        230, 'img6.jpg', 'now_showing');
+('Lily', 'Adventure,Fantasy', '2h 04m', 'Keith Deligro’s take on the folklore horror genre is wildly chaotic but profoundly tragic. Lily follows the titular character (Shaina Magdayao), who is rumored to be an aswang, as she goes to Manila in search of her former lover who betrayed her.', 250, '196af2a29009e4ab.webp', 'now_showing'),
+('Huwebes Huwebes', 'Sci-Fi,Action', '1h 52m', 'Three stories about drug-related issues: a fisherman who suspects his friend might be involved in drug dealing; a drug criminal who forms a connection with a blind young woman while infiltrating her home; and a young man dealing with his own aspirations in the middle of a drug war.', 280, '703a09277048b935.webp', 'now_showing'),
+('Di Ingon Nato', 'Romance,Drama', '1h 48m', 'We hardly ever see local zombie movies, and the most famous one is Mikhail Red\'s Block Z. But have you considered checking out Di Ingon Nato (Not Like Us)?', 220, '7e0b4a2c52715443.webp', 'now_showing'),
+('Ang Damgo ni Eleuteria (Eleuteria’s Dream)', 'Family,Animation', '1h 36m', 'Remton Siega Zuasola’s feature-film debut follows the story of a young island girl who is forced to marry a foreigner. We see her reluctantly travel to their island’s boat port together with her family and friends while they try to constantly convince and reassure her that this is all for the betterment of their family’s future and for herself as well.', 200, '06b43be95a904c8e.webp', 'now_showing'),
+('Confessional', 'Mystery,Thriller', '2h 10m', 'Before he made the biggest historical Filipino epics like Heneral Luna and Goyo, Jerrold Tarog once created a satirical indie mockumentary that examines our Filipino culture and the concept of subjectivity in the media.', 260, '0efd11f0364c34c2.webp', 'now_showing'),
+('Aberya', 'Comedy,Feel-good', '1h 42m', 'Four interconnected stories revolving around four interesting characters—Lourd, a popular egomaniac boxer; Angel, an abused nun-turned-prostitute seeking revenge; Mike, an eccentric drug dealer fascinated with time travel; and Eve, a woman caught up in an infamous sex scandal—collide in this visually trippy tale of sex, violence, and drugs.', 230, 'ba010798d05a6dd7.webp', 'now_showing'),
+('Magbuwag Ta Kay…', 'Action', '1h 42m', 'Rowell Ucat, also known online as “Medyo Maldito”, once starred in a Cebuano romantic comedy centered around a couple on the verge of breaking up, while trying to cherish their last moments together. He was paired with Akiko Solon, the one who heavily carried the entirety of the movie.', 250, '527204bea2408295.webp', 'now_showing');
 
 -- Sample showtimes: CURDATE() ay petsa ngayon, kaya laging upcoming kahit kailan i-import
 INSERT INTO showtimes (movie_id, show_date, show_time, hall) VALUES
@@ -118,4 +119,6 @@ INSERT INTO showtimes (movie_id, show_date, show_time, hall) VALUES
 (5, CURDATE(),                     '21:00:00', 'Cinema 2'),
 (5, CURDATE() + INTERVAL 2 DAY,    '21:00:00', 'Cinema 2'),
 (6, CURDATE() + INTERVAL 1 DAY,    '15:30:00', 'Cinema 3'),
-(6, CURDATE() + INTERVAL 2 DAY,    '18:30:00', 'Cinema 3');
+(6, CURDATE() + INTERVAL 2 DAY,    '18:30:00', 'Cinema 3'),
+(7, CURDATE(),                     '18:30:00', 'Cinema 3'),
+(7, CURDATE() + INTERVAL 1 DAY,    '12:30:00', 'Cinema 2');
