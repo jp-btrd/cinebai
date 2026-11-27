@@ -1,0 +1,16 @@
+# Para sa images/ folder, kung saan nase-save ang mga na-upload na poster.
+# Poster lang dapat ang nandito, kaya hindi dapat tumakbo ang kahit anong PHP file dito.
+# (Defense in depth: bago i-save ang upload, chine-check na rin natin ang extension at ang laman ng image.)
+
+# 1) bawal buksan ang mga file na ang pangalan ay nagtatapos sa .php, .phtml, .phar, atbp.
+<FilesMatch "\.(php|phtml|php[0-9]|phps|phar)$">
+    Require all denied
+</FilesMatch>
+
+# 2) patayin ang PHP engine sa folder na ito (para sa XAMPP na gumagamit ng mod_php)
+<IfModule php_module>
+    php_flag engine off
+</IfModule>
+
+# Kung may lumabas na "500 Internal Server Error" at hindi na lumalabas ang mga poster,
+# burahin lang ang file na ito. Hindi ito kailangan para gumana ang system.
